@@ -33,6 +33,23 @@ export const projects: Project[] = [
     links: [],
   },
   {
+    id: 'agent-skills-plugin',
+    when: '2026',
+    name: 'Team agent skills plugin',
+    summary:
+      "A private Claude Code plugin I co-develop with a colleague. Its 21 agent skills encode the company's engineering judgement, so the AI works the way our Technical Director would: read the real system first, prove before claiming, let the engineer choose, and hand over something runnable.",
+    highlights: [
+      'Router skill picks the next skill',
+      'Requirements to spec and plan',
+      'Business Central and web order tests',
+      'SQL performance triage and tuning',
+      'Support ticket investigation',
+      'Retro skill turns fixes into skills',
+    ],
+    stack: 'Claude Code plugins · agent skills · team rules in CLAUDE.md',
+    links: [],
+  },
+  {
     id: 'runtogether',
     when: '2026',
     name: 'RunTogether',

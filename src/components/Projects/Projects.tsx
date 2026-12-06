@@ -12,7 +12,7 @@ export function Projects({ reducedMotion }: ProjectsProps) {
     <Section
       id="projects"
       title="Projects"
-      intro="Built end to end by directing AI coding agents, each one spec-first: the factory I run at work, and apps built in my own time."
+      intro="Built by directing AI coding agents, each one spec-first: the factory and agent skills plugin from work, and apps built in my own time."
     >
       <ul className={styles.grid}>
         {projects.map((project, i) => (
