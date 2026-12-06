@@ -16,6 +16,23 @@ export interface Project {
 /** Personal projects built outside work, newest first. */
 export const projects: Project[] = [
   {
+    id: 'runtogether',
+    when: '2026',
+    name: 'RunTogether',
+    summary:
+      'A free, bilingual running platform for clubs: members connect Garmin or upload files, coaches plan training, and the club gets weekly and monthly mileage rankings. Built by directing coding agents from a written spec, with all eight MVP milestones shipped.',
+    highlights: [
+      'Garmin OAuth PKCE and push Worker',
+      'FIT, GPX, TCX and export ZIP import',
+      'Coach plans checked against runs',
+      'Club roles, invites and rankings',
+      'Account deletion and cleanup cron',
+      'gitleaks, Semgrep and audit in CI',
+    ],
+    stack: 'Next.js · TypeScript · Tailwind · Drizzle · Neon Postgres · Cloudflare R2 & Workers · Auth.js · Vitest · Playwright · Vercel',
+    links: [{ label: 'Live site', href: 'https://runtogether-nz.vercel.app' }],
+  },
+  {
     id: 'garmin-running-analysis',
     when: '2026',
     name: 'Running analysis tool',
