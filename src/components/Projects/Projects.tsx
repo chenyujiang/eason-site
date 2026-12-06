@@ -11,8 +11,8 @@ export function Projects({ reducedMotion }: ProjectsProps) {
   return (
     <Section
       id="projects"
-      title="Side projects"
-      intro="Built in my own time, end to end — each one spec-first and shipped with the same AI-assisted workflow I use at work."
+      title="Projects"
+      intro="Built end to end by directing AI coding agents, each one spec-first: the factory I run at work, and apps built in my own time."
     >
       <ul className={styles.grid}>
         {projects.map((project, i) => (

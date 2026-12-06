@@ -13,8 +13,25 @@ export interface Project {
   links: ProjectLink[]
 }
 
-/** Personal projects built outside work, newest first. */
+/** Projects built by directing AI coding agents, newest first. */
 export const projects: Project[] = [
+  {
+    id: 'software-factory',
+    when: '2026',
+    name: 'Software factory',
+    summary:
+      'A Claude Code factory that turns customer helpdesk requests into reviewable changes on client websites. Five agent skills do the open-ended work, Python commands handle every deterministic step, and a person triages, reviews and merges, so nothing ships on its own.',
+    highlights: [
+      'Freshdesk intake and lane triage',
+      'Code lane to Azure DevOps PRs',
+      'Content lane applied to UAT',
+      'Status sync from UAT to Live',
+      'Push guard hooks and approvals',
+      'ADRs, glossary and CI on every PR',
+    ],
+    stack: 'Claude Code · Python · Playwright · pytest · ruff · GitHub Actions · Azure DevOps · Freshdesk API',
+    links: [],
+  },
   {
     id: 'runtogether',
     when: '2026',
