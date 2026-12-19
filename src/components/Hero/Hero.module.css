@@ -2,6 +2,29 @@
   padding-block: var(--space-6) var(--space-7);
 }
 
+/* Intro copy on the left, the stack model drawn on the right */
+.top {
+  display: grid;
+  gap: var(--space-5);
+  margin-top: var(--space-4);
+  padding-top: var(--space-4);
+  border-top: var(--stroke-heavy) solid var(--ink);
+}
+
+@media (min-width: 1100px) {
+  .top {
+    grid-template-columns: minmax(0, 30rem) minmax(0, 1fr);
+    gap: var(--space-5);
+    align-items: start;
+  }
+}
+
+.intro {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
 .name {
   font-size: var(--step-h1);
   font-weight: 750;
@@ -23,58 +46,25 @@
   color: var(--ink-soft);
 }
 
-.body {
-  display: grid;
-  gap: var(--space-5);
-  margin-top: var(--space-5);
-  padding-top: var(--space-4);
-  border-top: var(--stroke-heavy) solid var(--ink);
-}
-
-@media (min-width: 900px) {
-  .body {
-    grid-template-columns: minmax(0, 1fr) 19rem;
-    gap: var(--space-6);
-  }
-
-  /* The sheet comes first in the DOM so phones see contact early; desktop pins it right */
-  .notes {
-    grid-column: 2;
-    grid-row: 1;
-  }
-
-  .summary {
-    grid-column: 1;
-    grid-row: 1;
-  }
-}
-
-.summary {
-  display: flex;
-  flex-direction: column;
-  gap: var(--space-3);
-  max-width: 62ch;
-  color: var(--ink);
-}
-
 .lead {
-  font-size: var(--step-lead);
-  line-height: 1.55;
+  max-width: 62ch;
+  font-size: var(--step-body);
+  line-height: 1.6;
   color: var(--ink);
 }
 
-/* Margin notes — set like annotations in a technical drawing */
+/* Margin notes, set like annotations in a technical drawing: one strip of three */
 .notes {
   composes: sheet from global;
-  align-self: start;
-  padding: var(--space-4);
+  margin-top: var(--space-4);
+  padding: var(--space-3) var(--space-4);
 }
 
 .notes dl {
   margin: 0;
-  display: flex;
-  flex-direction: column;
-  gap: var(--space-3);
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(10.5rem, 1fr));
+  gap: var(--space-3) var(--space-4);
 }
 
 .notes dt {
@@ -99,17 +89,33 @@
   }
 }
 
+.model {
+  min-width: 0;
+}
+
+/* The rest of the summary reads on below the fold line */
+.summary {
+  display: grid;
+  gap: var(--space-3) var(--space-5);
+  margin-top: var(--space-5);
+  padding-top: var(--space-4);
+  border-top: 1px solid var(--rule);
+  color: var(--ink);
+}
+
+@media (min-width: 900px) {
+  .summary {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
 /* Highlighter strokes draw in after the copy lands */
 .hero[data-animate] :global(.mark) {
   animation: draw 0.7s var(--ease-out) both;
   animation-delay: 0.65s;
 }
 
-.hero[data-animate] p:nth-child(1) :global(.mark):nth-of-type(2) {
-  animation-delay: 0.85s;
-}
-
-.hero[data-animate] p:nth-child(2) :global(.mark) {
+.hero[data-animate] .summary :global(.mark) {
   animation-delay: 1.05s;
 }
 

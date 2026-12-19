@@ -1,0 +1,202 @@
+.figure {
+  margin: 0;
+}
+
+.stage {
+  --canvas-h: clamp(20rem, 52vw, 36rem);
+  position: relative;
+  height: var(--canvas-h);
+}
+
+/* Until the model draws (or without WebGL) the stage collapses to the legend */
+.figure:not([data-ready]) .stage {
+  height: auto;
+}
+
+.figure:not([data-ready]) .canvas,
+.figure:not([data-ready]) .overlay,
+.figure:not([data-ready]) .pin {
+  display: none;
+}
+
+.canvas {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: var(--canvas-h);
+  display: block;
+  cursor: grab;
+  /* Vertical swipes still scroll the page; horizontal drags turn the model */
+  touch-action: pan-y;
+}
+
+/* Callouts take a column on the right; the drawing fits the space left of it */
+.figure[data-mode='callouts'] .canvas {
+  width: calc(100% - 11rem);
+}
+
+.canvas[data-dragging] {
+  cursor: grabbing;
+}
+
+.overlay {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: var(--canvas-h);
+  overflow: visible;
+  pointer-events: none;
+}
+
+.leaders path {
+  fill: none;
+  stroke: var(--ink-soft);
+  stroke-width: 1;
+}
+
+.leaders circle {
+  fill: var(--sheet);
+  stroke: var(--cobalt);
+  stroke-width: 1.5;
+}
+
+.leaders circle[data-lit] {
+  fill: var(--marker);
+  stroke: var(--ink);
+}
+
+.dim line,
+.dim path {
+  stroke: var(--rule-strong);
+  stroke-width: 1;
+  fill: none;
+}
+
+.dim text {
+  font-family: var(--font-mono);
+  font-size: 10px;
+  letter-spacing: var(--tracking-label);
+  text-transform: uppercase;
+  fill: var(--ink-soft);
+}
+
+/* --- Labels: one list, laid out three ways (callouts, legend under pins, plain legend) */
+.labels {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.label {
+  display: flex;
+  flex-direction: column;
+  gap: 0.1rem;
+  width: max-content;
+  padding: 0.15rem 0.35rem;
+  margin-left: -0.35rem;
+  border-radius: var(--radius-sm);
+  transition: background-color var(--duration-fast) var(--ease-out);
+}
+
+.label[data-lit] {
+  background: var(--marker);
+}
+
+.head {
+  display: flex;
+  align-items: baseline;
+  gap: 0.5rem;
+}
+
+.num {
+  font-family: var(--font-mono);
+  font-size: var(--step-caption);
+  color: var(--cobalt);
+}
+
+.name {
+  font-family: var(--font-display);
+  font-size: var(--step-body);
+  font-weight: 650;
+  color: var(--ink);
+}
+
+.tech {
+  padding-left: calc(2ch + 0.5rem);
+  font-family: var(--font-mono);
+  font-size: var(--step-caption);
+  letter-spacing: var(--tracking-label);
+  text-transform: uppercase;
+  color: var(--ink-soft);
+}
+
+.label[data-lit] .num,
+.label[data-lit] .tech {
+  color: var(--ink);
+}
+
+/* Callouts: labels float beside the model, placed each frame by the component */
+.figure[data-mode='callouts'] .label {
+  position: absolute;
+  top: 0;
+  left: 0;
+  will-change: transform;
+}
+
+/* Pins and plain legend: labels sit in a grid under the drawing */
+.figure:not([data-mode='callouts']) .labels {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(9.5rem, 1fr));
+  gap: var(--space-2) var(--space-3);
+  margin-top: var(--space-3);
+}
+
+.figure[data-ready][data-mode='pins'] .stage {
+  /* The drawing takes the top of the stage; the legend flows under it */
+  height: auto;
+  padding-top: var(--canvas-h);
+}
+
+.pin {
+  position: absolute;
+  top: -0.6rem;
+  left: 0;
+  display: grid;
+  place-items: center;
+  min-width: 1.5rem;
+  height: 1.2rem;
+  padding-inline: 0.25rem;
+  border: 1px solid var(--cobalt);
+  border-radius: var(--radius-sm);
+  background: var(--sheet);
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  color: var(--cobalt);
+  pointer-events: none;
+  will-change: transform;
+}
+
+.pin[data-lit] {
+  background: var(--marker);
+  border-color: var(--ink);
+  color: var(--ink);
+}
+
+.figure[data-mode='callouts'] .pin {
+  display: none;
+}
+
+.caption {
+  margin-top: var(--space-2);
+  font-family: var(--font-mono);
+  font-size: var(--step-caption);
+  letter-spacing: var(--tracking-label);
+  text-transform: uppercase;
+  color: var(--ink-soft);
+}
+
+.figure[data-mode='callouts'] .caption {
+  text-align: right;
+}

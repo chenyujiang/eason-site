@@ -4,6 +4,7 @@ import { useReducedMotion } from './hooks/useReducedMotion'
 import { useHashRoute } from './hooks/useHashRoute'
 import { SiteHeader } from './components/SiteHeader/SiteHeader'
 import { Footer } from './components/Footer/Footer'
+import { DraftingScene } from './components/DraftingScene/DraftingScene'
 import { PageLoadError, PageLoading } from './components/PageStatus/PageStatus'
 import { HomePage } from './pages/HomePage'
 
@@ -45,6 +46,7 @@ function App() {
     // Components use the slim `m` elements; this supplies only the animation
     // features they need, so the full `motion` bundle stays out of the build.
     <LazyMotion features={domAnimation} strict>
+      <DraftingScene reducedMotion={reducedMotion} />
       <a href="#main-content" className="skip-link">
         Skip to main content
       </a>
