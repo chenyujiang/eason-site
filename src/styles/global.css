@@ -30,6 +30,12 @@ body {
   background-size: 24px 24px;
 }
 
+/* Once the 3D drafting floor has drawn it replaces the flat grid. The body
+   must go transparent too: its background paints above a z-index -1 canvas. */
+html[data-scene='3d'] body {
+  background: transparent;
+}
+
 #root {
   flex: 1;
   display: flex;
@@ -191,4 +197,9 @@ button {
 
 .site-main:focus {
   outline: none;
+}
+
+/* Cards flip up in 3D before they land; clip their projected bounds so they never add a sideways scroll */
+main {
+  overflow-x: clip;
 }

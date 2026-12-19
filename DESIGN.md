@@ -177,6 +177,10 @@ Under coarse pointers, interactive rows grow to a 44px minimum tap height.
 
 Almost flat. Depth is one step: the drafting film is the ground and white sheets lie on it, defined by a 1px rule and a very soft shadow. Nothing else lifts. State is shown with color, rules and fills, never by raising an element.
 
+The film itself is a 3D drafting table: a three.js scene behind every page lays the grid out as a receding floor, with AI motifs drawn in cobalt pen floating at the margins: small neural nets whose highlighter signals hop layer to layer, embedding point clouds on drafting axes, causal attention heatmaps, and token streams with one highlighted token. Each stands on a dashed footprint like a model on the table. The camera glides forward as the page scrolls and leans toward the mouse. Sheets lean a few degrees toward the mouse on hover. Both stay still under reduced motion, and the flat CSS grid is the fallback when WebGL is unavailable.
+
+The profile hero carries Fig. 1, an isometric architecture model of the stack (Frontend, API, Services, Data, Cloud) drawn in cobalt pen with mono callouts on leader lines. It assembles layer by layer on load, sends small highlighter pulses along dashed connectors, can be dragged to orbit, lights a layer and its callout together on hover, and pulls apart as the hero scrolls away. Below 560px the callouts become numbered pins with a legend under the drawing; without WebGL only the legend shows. Platform and project cards flip up from their bottom edge as they enter the viewport.
+
 ### Shadow Vocabulary
 - **Sheet** (`box-shadow: 0 1px 0 rgba(21, 35, 63, 0.04), 0 8px 24px -16px rgba(21, 35, 63, 0.25)`): every pinned white sheet.
 

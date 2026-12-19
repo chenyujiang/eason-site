@@ -1,5 +1,7 @@
 .grid {
   list-style: none;
+  /* Depth for the pointer tilt on cards (useTilt) */
+  perspective: 1200px;
   display: grid;
   gap: var(--space-4);
 }
@@ -12,6 +14,7 @@
 
 .card {
   composes: sheet from global;
+  transition: rotate var(--duration-fast) var(--ease-out);
   /* Subgrid lines each card's rows up with its neighbour, so the stack rule and links align */
   display: grid;
   grid-row: span 6;

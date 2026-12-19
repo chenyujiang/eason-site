@@ -1,6 +1,7 @@
 import * as m from 'framer-motion/m'
 import { projects } from '../../data/projects'
 import { Section } from '../Section/Section'
+import { useTilt } from '../../hooks/useTilt'
 import styles from './Projects.module.css'
 
 interface ProjectsProps {
@@ -8,6 +9,8 @@ interface ProjectsProps {
 }
 
 export function Projects({ reducedMotion }: ProjectsProps) {
+  const tilt = useTilt(reducedMotion)
+
   return (
     <Section
       id="projects"
@@ -19,10 +22,12 @@ export function Projects({ reducedMotion }: ProjectsProps) {
           <m.li
             key={project.id}
             className={styles.card}
-            initial={reducedMotion ? undefined : { opacity: 0, y: 18 }}
-            whileInView={{ opacity: 1, y: 0 }}
+            {...tilt}
+            initial={reducedMotion ? undefined : { opacity: 0, y: 24, rotateX: 60 }}
+            whileInView={{ opacity: 1, y: 0, rotateX: 0 }}
+            style={{ transformOrigin: '50% 100%' }}
             viewport={{ once: true, margin: '-80px' }}
-            transition={{ duration: 0.5, ease: [0.16, 1, 0.3, 1], delay: i * 0.08 }}
+            transition={{ duration: 0.7, ease: [0.16, 1, 0.3, 1], delay: i * 0.08 }}
           >
             <span className={styles.when}>{project.when}</span>
             <h3 className={styles.name}>{project.name}</h3>
